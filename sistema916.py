@@ -235,7 +235,7 @@ class Sistema916:
                 if lang == "es"
                 else "Unable to read file (encoding or permission)."
             )
-        lines = [l.strip() for l in content.splitlines() if l.strip()]
+        lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
         for ln in lines[:50]:
             self.memory["notes"].append(
                 {"text": f"From {p.name}: {ln}", "ts": self._now()}
