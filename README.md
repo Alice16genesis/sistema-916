@@ -1,2 +1,92 @@
-# sistema-916
-Scientific Interstellar Assistant 
+# sistema916
+
+Sistema916 es un asistente conversacional basado en reglas con identidad de asistente científico interestelar.
+
+Características principales:
+- Memoria persistente (nombre y notas con timestamps) en `.sistema916_memory.json`.
+- Base de conocimientos persistente (`.sistema916_kb.json`) que aprende hechos con "aprende que ..." / "learn that ...".
+- Lectura de archivos de texto con `lee archivo <ruta>` / `read file <path>` (indexa hasta 50 líneas como notas).
+- OCR opcional para imágenes con `escanea imagen <ruta>` / `scan image <path>` si tienes `Pillow` y `pytesseract` instalados y Tesseract disponible.
+- Bilingüe: detecta español/inglés automáticamente (heurística simple).
+- Sistema basado en reglas (sin ML). 
+
+Comandos de ejemplo:
+- `mi nombre es Ana`
+- `recuerda que estudio astrofísica`
+- `aprende que gravedad: atracción entre masas`
+- `qué sabes sobre gravedad`
+- `lee archivo /ruta/al/archivo.txt`
+- `escanea imagen /ruta/a/imagen.png`
+- `qué recuerdas`
+- `borrar memoria`
+- `salir`
+
+Dependencias opcionales para OCR:
+
+```bash
+pip install pillow pytesseract
+# además, instala Tesseract en el sistema (ej. apt install tesseract-ocr en Debian/Ubuntu)
+```
+
+Ejecutar interactivo:
+
+```bash
+python3 sistema916.py
+```
+
+Ejemplo no interactivo:
+
+```bash
+printf "mi nombre es Ana\naprende que gravedad: atracción entre masas\nqué sabes sobre gravedad\nexit\n" | python3 sistema916.py
+```
+
+---
+
+## Tests
+
+Run the test suite with the project's wrapper to ensure a clean environment (it unsets common shell variables like `PROMPT_COMMAND` that could print to stdout/stderr and interfere with CI output):
+
+```bash
+./scripts/run_tests.sh -q
+```
+
+If you prefer to run pytest directly, make sure your shell doesn't have `PROMPT_COMMAND` or similar hooks that emit text before commands. If you see the message "Necesito una frase más clara..." when running tests, try `unset PROMPT_COMMAND` in your shell, or use the wrapper above.
+
+
+Características principales:
+- Memoria persistente (nombre y notas con timestamps) en `.sistema916_memory.json`.
+- Base de conocimientos persistente (`.sistema916_kb.json`) que aprende hechos con "aprende que ..." / "learn that ...".
+- Lectura de archivos de texto con `lee archivo <ruta>` / `read file <path>` (indexa hasta 50 líneas como notas).
+- OCR opcional para imágenes con `escanea imagen <ruta>` / `scan image <path>` si tienes `Pillow` y `pytesseract` instalados y Tesseract disponible.
+- Bilingüe: detecta español/inglés automáticamente (heurística simple).
+- Sistema basado en reglas (sin ML). 
+
+Comandos de ejemplo:
+- `mi nombre es Ana`
+- `recuerda que estudio astrofísica`
+- `aprende que gravedad: atracción entre masas`
+- `qué sabes sobre gravedad`
+- `lee archivo /ruta/al/archivo.txt`
+- `escanea imagen /ruta/a/imagen.png`
+- `qué recuerdas`
+- `borrar memoria`
+- `salir`
+
+Dependencias opcionales para OCR:
+
+```bash
+pip install pillow pytesseract
+# además, instala Tesseract en el sistema (ej. apt install tesseract-ocr en Debian/Ubuntu)
+```
+
+Ejecutar interactivo:
+
+```bash
+python3 sistema916.py
+```
+
+Ejemplo no interactivo:
+
+```bash
+printf "mi nombre es Ana\naprende que gravedad: atracción entre masas\nqué sabes sobre gravedad\nexit\n" | python3 sistema916.py
+```
