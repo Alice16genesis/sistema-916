@@ -1,0 +1,6 @@
+mypy
+ruff
+pytest
+pre-commit
+black
+isort

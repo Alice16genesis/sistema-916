@@ -1,5 +1,7 @@
 # sistema916
 
+[![CI](https://github.com/Alice16genesis/sistema-916/actions/workflows/ci.yml/badge.svg)](https://github.com/Alice16genesis/sistema-916/actions/workflows/ci.yml)
+
 Sistema916 es un asistente conversacional basado en reglas con identidad de asistente científico interestelar.
 
 Características principales:
@@ -47,7 +49,9 @@ printf "mi nombre es Ana\naprende que gravedad: atracción entre masas\nqué sab
 Run the test suite with the project's wrapper to ensure a clean environment (it unsets common shell variables like `PROMPT_COMMAND` that could print to stdout/stderr and interfere with CI output):
 
 ```bash
-./scripts/run_tests.sh -q
+./scripts/run_tests.sh
+# or run a sanitized command:
+# ./scripts/run_tests.sh /usr/bin/python3 -c "import os;print(os.getenv('PROMPT_COMMAND'))"
 ```
 
 If you prefer to run pytest directly, make sure your shell doesn't have `PROMPT_COMMAND` or similar hooks that emit text before commands. If you see the message "Necesito una frase más clara..." when running tests, try `unset PROMPT_COMMAND` in your shell, or use the wrapper above.

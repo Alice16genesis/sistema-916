@@ -12,5 +12,9 @@ unset PROMPT_DIRTRIM || true
 
 # If you want to extend, add variables here (e.g. GIT_PS1_SHOWDIRTYSTATE)
 
-# Run pytest from the project's virtual environment
-/workspaces/sistema-916/.venv/bin/python -m pytest "$@"
+# If args are given, run them sanitized; otherwise run pytest
+if [ "$#" -gt 0 ]; then
+    exec "$@"
+else
+    exec /workspaces/sistema-916/.venv/bin/python -m pytest
+fi

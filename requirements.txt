@@ -1,0 +1,6 @@
+# Optional for OCR
+pillow
+pytesseract
+
+# Dev
+pytest
