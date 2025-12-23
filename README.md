@@ -56,6 +56,24 @@ Run the test suite with the project's wrapper to ensure a clean environment (it 
 
 If you prefer to run pytest directly, make sure your shell doesn't have `PROMPT_COMMAND` or similar hooks that emit text before commands. If you see the message "Necesito una frase más clara..." when running tests, try `unset PROMPT_COMMAND` in your shell, or use the wrapper above.
 
+For detailed OCR installation instructions and platform-specific steps, see `DOCS/OCR.md`.
+
+### How to run the optional OCR tests locally (developer guide)
+
+If you want to run the OCR-related tests locally (they are optional and skipped when OCR tooling is not available), install the Python and system dependencies and run pytest with the `-k ocr` filter:
+
+```bash
+# Debian/Ubuntu example
+sudo apt-get update && sudo apt-get install -y tesseract-ocr libtesseract-dev
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt
+pip install Pillow pytesseract
+# run only OCR tests (they are marked/skipped when prerequisites are missing)
+pytest -q -k ocr
+```
+
+*Note*: The GitHub Actions workflow runs an `ocr` job that installs Tesseract and runs the whole suite; that job is optional and will not fail the main CI run if OCR is not available.
+
 
 Características principales:
 - Memoria persistente (nombre y notas con timestamps) en `.sistema916_memory.json`.
